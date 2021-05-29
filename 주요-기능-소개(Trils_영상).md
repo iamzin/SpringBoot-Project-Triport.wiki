@@ -1,6 +1,11 @@
 ## 📌 Trils (영상 스트리밍 서비스)
 > 여행 영상 공유 서비스로 스트리밍 서비스를 제공 합니다.  
-  
+
+## 🔵 개요
+1. **간단 설명** : Video Streaming 서비스로 사용자가 더 빠르게 더 경제적으로 Video를 볼 수 있도록 함
+2. **Video Converter, Probe** : ffmpeg, ffprobe
+
+## 🔵 구체 기술 소개
 ### ◼︎ Video 저장/인코딩/조회 구조
 ![trilsInfraDiagram](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trilsInfraDiagram.png)
 ### 문제 인식과 해결책
@@ -55,6 +60,13 @@ public void encodeVideo(VideoUrlDto videoUrlDto) throws IOException {
 ![streamingImprovement](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/steamingImprovement.png)
 
 ### 참고 자료
+- [네이버 D2 'HTTP Live Streaming'](https://d2.naver.com/helloworld/7122) : HLS에 대한 개념 파악
+- [ffmpeg-cli-wrapper github](https://github.com/bramp/ffmpeg-cli-wrapper) : java 를 통한 ffmpeg 접근을 위해 참고
+- [developer-guide_examples-s3-objects](https://docs.aws.amazon.com/ko_kr/sdk-for-java/v1/developer-guide/examples-s3-objects.html) : S3 객체 접근법 활용
+- [Amazon S3 TransferManager](https://docs.aws.amazon.com/ko_kr/sdk-for-java/v1/developer-guide/examples-s3-transfermanager.html)
+ : S3 저장 폴더 접근법 활용
+- [spring guide(Consuming a RESTful Web Service)](https://spring.io/guides/gs/consuming-rest/) : 본 서버 - 인코딩 서버 간 API 요청법 참고
+- [[도서] 그림으로 공부하는 IT 인프라 구조 - 야마자키 야스시 외 3인](http://www.kyobobook.co.kr/product/detailViewKor.laf?mallGb=KOR&ejkGb=KOR&barcode=9791185890265#:~:text=%5B%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20IT,%EA%B4%80%ED%95%B4%20%EC%84%A4%EB%AA%85%ED%95%98%EB%8A%94%20%EC%B1%85%EC%9D%B4%EB%8B%A4.) : 인프라 구조 수립에 힌트를 얻음 (CDN(p.60),Queue 우선순위(p.95),동기/비동기(p.84))
 
 
 
