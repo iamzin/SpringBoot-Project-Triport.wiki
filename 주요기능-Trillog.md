@@ -10,4 +10,10 @@
 
 ### ✔️TUI 에디터 이미지 업로드
 > - 에디터 상 이미지 업로드 시 S3 CloudFront Url 응답
-> - 비동기적으로 사용하지 않는 이미지 삭제
+> ![](https://images.velog.io/images/cowlsdnr77/post/344bedeb-994d-46ec-b592-37d94212cc5a/%EC%BA%A1%EC%B2%98.PNG)
+
+
+### 성능 개선 사항
+> - Fetch Join으로 JPA N+1 문제 해결
+> - 벌크성 수정 쿼리로 반복된 쿼리 제거
+> - 사용하지 않는 이미지 비동기 삭제
