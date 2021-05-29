@@ -1,1 +1,1 @@
-<img src="./src/main/resources/gitwiki/API.png"></img>
+![API](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/API.png)
