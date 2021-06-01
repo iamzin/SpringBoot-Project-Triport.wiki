@@ -14,7 +14,9 @@
 
 ### 성능 개선 사항
 > - Fetch Join으로 JPA N+1 문제 해결
+![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/N+1.PNG)
 > - 벌크성 수정 쿼리로 반복된 쿼리 제거
+![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/bulk query.PNG)
 > - 사용하지 않는 이미지 비동기 삭제
 > - RestController 전사적으로 ExceptionHandler 도입
 > - 요청에 대한 유효성 검증 추가
