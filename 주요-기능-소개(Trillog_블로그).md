@@ -13,17 +13,141 @@
 
 
 ### 성능 개선 사항
-> - Fetch Join으로 JPA N+1 문제 해결
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/N+1.PNG)
-> - 벌크성 수정 쿼리로 반복된 쿼리 제거
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/bulk_query.PNG)
-> - 사용하지 않는 이미지 비동기 삭제
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/async_image_delete.PNG)
-> - RestController 전사적으로 ExceptionHandler 도입
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/exceptionHandler.PNG)
-> - 요청에 대한 유효성 검증 추가
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/validation_dto.PNG)
-![](https://github.com/iamzin/SpringBoot-Project-Triport/blob/main/triport/src/main/resources/gitwiki/trillog/validation_params.PNG)
+<details>
+<summary>Fetch Join으로 JPA N+1 문제 해결</summary>
+<div markdown="1">
+
+```java
+    @EntityGraph(attributePaths = ("member"))
+    Slice<Board> findByTitleContainingOrDescriptionContaining(String title, String description, Pageable pageable);
+```
+
+</div>
+</details>
+
+<br>
+
+<details>
+<summary>벌크성 수정 쿼리로 반복된 쿼리 제거</summary>
+<div markdown="1">
+
+```java
+    @Modifying
+    @Query("delete from BoardImageInfo i where i.member = :member and i.board = :board and i.shouldBeDeleted = true")
+    void bulkDeleteImageInfoFromUpdate(@Param("member") Member member, @Param("board") Board board);
+```
+
+</div>
+</details>
+
+<br>
+
+<details>
+<summary>사용하지 않는 이미지 비동기 삭제</summary>
+<div markdown="1">
+
+```java
+    @Async
+    public void deleteImg(String currentFilePath) throws IOException {
+        if (!"".equals(currentFilePath) && currentFilePath != null) {
+            boolean isExistObject = s3Client.doesObjectExist(bucket, "image/"+currentFilePath);
+
+            if (isExistObject) {
+                s3Client.deleteObject(bucket, "image/"+currentFilePath);
+            } else {
+                throw new IOException("해당 이미지 파일이 존재하지 않습니다.");
+            }
+
+        } else {
+            throw new IOException("해당 이미지 파일이 존재하지 않습니다.");
+        }
+    }
+```
+
+</div>
+</details>
+
+<br>
+
+<details>
+<summary>RestController 전사적으로 ExceptionHandler 도입</summary>
+<div markdown="1">
+
+```java
+    @RestControllerAdvice
+    public class CustomExceptionHandler {
+
+     @ExceptionHandler(MethodArgumentNotValidException.class)
+     public ResponseDto handleValidationExceptions(MethodArgumentNotValidException exception) {
+         String errorMessage = exception.getBindingResult()
+                 .getAllErrors()
+                 .get(0)
+                 .getDefaultMessage();
+
+         return new ResponseDto(false, errorMessage, 400);
+     }
+
+     @ExceptionHandler(ConstraintViolationException.class)
+     public ResponseDto handleConstraintViolation(ConstraintViolationException exception) {
+         exception.printStackTrace();
+         return new ResponseDto(false, exception.getMessage(), 400);
+     }
+
+     @ExceptionHandler(value = { IllegalArgumentException.class })
+     public ResponseDto handleApiRequestException(IllegalArgumentException exception) {
+         exception.printStackTrace();
+         return new ResponseDto(false, exception.getMessage(), 400);
+     }
+
+     @ExceptionHandler(value = { IOException.class })
+     public ResponseDto handleApiRequestException(IOException exception) {
+         exception.printStackTrace();
+         return new ResponseDto(false, exception.getMessage(), 500);
+     }
+
+     @ExceptionHandler(value = { MessagingException.class })
+     public ResponseDto handleApiRequestException(MessagingException exception) {
+         exception.printStackTrace();
+         return new ResponseDto(false, exception.getMessage(), 400);
+     }
+}
+```
+
+</div>
+</details>
+
+<br>
+
+<details>
+<summary>요청에 대한 유효성 검증 추가</summary>
+<div markdown="1">
+
+```java
+    @GetMapping("/api/all/boards")
+    public ResponseDto getBoardList(@Min(value=1, message = "페이지는 1보다 커야합니다.") @RequestParam int page,
+                                    @Pattern (regexp = "likeNum|createdAt", message = "likeNum 또는 createdAt과 일치해야 합니다") @RequestParam String filter,
+                                    @RequestParam String keyword) {
+        return boardService.getBoardList(page, filter, keyword);
+    }
+```
+```java
+@Getter
+@Setter
+public class BoardRequestDto {
+    @NotBlank(message = "제목을 입력해 주세요.")
+    private String title;
+    @NotBlank(message = "내용을 입력해 주세요.")
+    private String description;
+    @NotBlank(message = "주소를 입력해 주세요.")
+    private String address;
+    private List<ImageResponseDto> imageUrlList;
+}
+```
+
+</div>
+</details>
+
+<br>
 
 ### 사용자 피드백 반영 예정 사항
 > - 게시글 목록 조회 시 이미지 원본 파일이 로드되면서 네트워크 사용량이 크다 
