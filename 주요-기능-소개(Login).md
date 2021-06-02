@@ -255,7 +255,7 @@ public ResponseDto kakaoLogin(String authorizedCode, HttpServletResponse respons
 <br>
 
 ### 🗓 예정
-<code>~2021.06.01</code>
+~~2021.06.01~~ <code>~2021.06.06</code>
 - OAuth2 - Kakao: Delete Account에서 Kakao 연결끊기 제공
 
 <br>
