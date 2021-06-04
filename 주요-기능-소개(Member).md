@@ -184,15 +184,17 @@
 <br>
 
 ### 🗓 예정
-> <code>~2021.06.06</code>
-> - Trilog 작성 유도 - Mail: 스케줄러를 통해 <code>member_promotion_history</code> table에서 발송 완료(trils_promo == true)인 기록 삭제 <code>완료</code>
+<code>완료</code> <code>2021.06.04</code> <br>
+> <code>~2021.06.06</code> <br>
+> - Trilog 작성 유도 - Mail: 스케줄러를 통해 <code>member_promotion_history</code> table에서 발송 완료(trils_promo == true)인 기록 삭제
 
 ※ 서버 반영 후 확인 필요
 
 <br>
 
-> <code>~2021.06.01</code> 
-> - 프로필 이미지와 닉네임을 한 번의 API 요청으로 처리 <code>완료</code>
+<code>완료</code> <code>2021.06.01</code> <br>
+> <code>~2021.06.01</code> <br>
+> - 프로필 이미지와 닉네임을 한 번의 API 요청으로 처리
 
 <br>
 <br>
